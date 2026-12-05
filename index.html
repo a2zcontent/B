@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>BIGGEST VIRAL VIDEO BUNDLE — Pritam mishara</title>
-  <link rel="preconnect" href="https://superprofile.bio" crossorigin />
-  <link rel="dns-prefetch" href="https://superprofile.bio" />
+  <link rel="preconnect" href="https://payments.cashfree.com" crossorigin />
+  <link rel="dns-prefetch" href="https://payments.cashfree.com" />
   <link rel="dns-prefetch" href="https://connect.facebook.net" />
 
   <!-- Meta Pixel Code (Triple Pixel Tracking: 1772759943801625, 1921547002553870 & 1209914738660321) -->
@@ -821,7 +821,7 @@ Get instant access to a massive collection of Hindi entertainment and viral albu
           <span class="cf-sticky-discount" id="stickyDiscountText">86% OFF</span>
         </div>
       </div>
-      <button type="button" class="cf-sticky-btn" id="stickyBuyBtn" onclick="triggerDirectCheckout()">
+      <button type="button" class="cf-sticky-btn" id="stickyBuyBtn" onclick="triggerDirectCashfreeCheckout()">
         <span>BUY NOW</span>
         <span class="cf-btn-arrow">→</span>
       </button>
@@ -936,7 +936,7 @@ Get instant access to a massive collection of Hindi entertainment and viral albu
     // LOCKED TECHNICAL INTEGRATIONS (Protected & Hard-Coded)
     // =========================================================================
     const LOCKED_CONFIG = Object.freeze({
-      checkoutUrl: "https://superprofile.bio/vp/Gpay?checkout=true",
+      cashfreePaymentUrl: "https://payments.cashfree.com/forms/aAbAb",
       webhookUrl: "https://script.google.com/macros/s/AKfycbyIrlZd2ud3F95ByoUNpHnZdSDkCHfarzju47bw18x3QnbHSmyuafyNL3e1_L-HgbeahQ/exec",
       pixelIds: ["1772759943801625", "1921547002553870", "1209914738660321"],
       deliveryLinkBase64: "aHR0cHM6Ly9kcml2ZS5nb29nbGUuY29t",
@@ -1039,8 +1039,8 @@ Get instant access to a massive collection of Hindi entertainment and viral albu
       }
     }
 
-    // Direct SuperProfile Checkout Redirect
-    function triggerDirectCheckout() {
+    // Direct Cashfree Redirect (No Site Checkout Sheet)
+    function triggerDirectCashfreeCheckout() {
       const amountVal = Number(state.price) || 99;
       trackMetaEvent("InitiateCheckout", {
         value: amountVal,
@@ -1048,7 +1048,7 @@ Get instant access to a massive collection of Hindi entertainment and viral albu
         content_name: state.title
       });
       sendOrderWebhook("Initiated");
-      window.location.href = LOCKED_CONFIG.checkoutUrl;
+      window.location.href = LOCKED_CONFIG.cashfreePaymentUrl;
     }
 
     function readQueryStatusCaseInsensitive(params) {
